@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css"><script>if(location.search.includes("dark"))document.documentElement.classList.add("dark")</script></head><body><div id="plate">
+<div class="head"><div><div class="lbl a">How it works · 2</div><h2>How attention decides what a word refers to</h2></div><div class="d">The core step inside step 4</div></div>
+<div class="row" style="align-items:stretch;gap:16px">
+ <div class="box" style="flex:1.5;position:relative">
+  <div class="lbl">Which words does “it” look at?</div>
+  <svg id="arcs" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible"></svg>
+  <div id="sent" style="display:flex;flex-wrap:nowrap;gap:6px;margin-top:118px;position:relative"></div>
+  <div id="wts" class="col" style="margin-top:22px;gap:6px"></div>
+ </div>
+ <div class="box accent" style="flex:1">
+  <div class="lbl a">The four moves</div>
+  <ol style="margin:12px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55" class="col">
+   <li>Every word makes a <b>query</b> (what am I looking for?), a <b>key</b> (what do I contain?) and a <b>value</b> (what do I pass on?).</li>
+   <li>Score the query of “it” against every key: <span class="mono">q · k / √d</span></li>
+   <li><b>Softmax</b> turns the scores into weights that add up to 1.</li>
+   <li>The new meaning of “it” is the weighted sum of the values, so it now carries “document”.</li>
+  </ol>
+ </div>
+</div>
+<div class="tie"><b>Where I use it:</b> my ICACSIS 2026 paper runs this same operation over search results instead of words. Each candidate sentence is scored against the question, so the model learns how much to trust vector search versus the knowledge graph for each question. Weights above are illustrative.</div>
+<script>
+const words=['The','model','ignored','the','document','because','it','was','outdated'];const w=[.03,.14,.05,.02,.58,.03,.04,.02,.09];
+const S=document.getElementById('sent');words.forEach((t,i)=>S.insertAdjacentHTML('beforeend','<span class="chip'+(i==6?' o':(i==4?' a':''))+'" data-i="'+i+'">'+t+'</span>'));
+const W=document.getElementById('wts');[[4,'document'],[1,'model'],[8,'outdated']].forEach(([i,t],k)=>W.insertAdjacentHTML('beforeend','<div class="row" style="gap:10px"><span style="width:80px;font-size:13px;font-weight:'+(k?500:700)+'">'+t+'</span><div class="bar '+(k?'m':'')+'" style="width:'+(w[i]*300)+'px"></div><span class="d">'+w[i].toFixed(2)+'</span></div>'));
+requestAnimationFrame(()=>{const box=S.parentElement.getBoundingClientRect();const svg=document.getElementById('arcs');const chips=[...S.children];const c=r=>({x:r.left+r.width/2-box.left,y:r.top-box.top});const a=c(chips[6].getBoundingClientRect());let h='';chips.forEach((ch,i)=>{if(i==6)return;const b=c(ch.getBoundingClientRect());const lift=22+Math.abs(a.x-b.x)*0.2;const col=i==4?'var(--accent)':'var(--muted)';h+='<path d="M'+a.x+' '+(a.y-2)+' C '+a.x+' '+(a.y-lift)+', '+b.x+' '+(b.y-lift)+', '+b.x+' '+(b.y-2)+'" class="draw" pathLength="1" style="animation-delay:'+(0.9+i*0.08).toFixed(2)+'s" class="draw" pathLength="1" style="animation-delay:'+(0.9+i*0.08).toFixed(2)+'s" fill="none" stroke="'+col+'" stroke-width="'+(1+w[i]*14).toFixed(1)+'" stroke-linecap="round" opacity="'+(0.25+w[i]*1.2).toFixed(2)+'"/>'});svg.innerHTML=h;document.body.dataset.ready=1})
+</script>
+</div></body></html>

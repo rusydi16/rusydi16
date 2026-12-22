@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css"><script>if(location.search.includes("dark"))document.documentElement.classList.add("dark")</script></head><body><div id="plate">
+<style>
+.tl{position:relative;margin-top:8px}
+.axis{display:grid;grid-template-columns:250px repeat(11,1fr) 40px;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.r{display:grid;grid-template-columns:250px 1fr 40px;align-items:center;height:44px}
+.r .n{font-size:13px;font-weight:600;line-height:1.2}.r .n small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.track{position:relative;height:100%;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100%/11))}
+.b{position:absolute;top:14px;height:16px;border-radius:8px;background:var(--accent)}
+.b.o{background:var(--orange)}.b.m{background:color-mix(in srgb,var(--accent) 45%,var(--bg))}
+.b.now::after{content:'now';position:absolute;right:-36px;top:-1px;font-size:11px;font-weight:700;color:var(--orange)}
+</style>
+<div class="head"><div><div class="lbl a">Path so far</div><h2>From computer engineering to production AI</h2></div></div>
+<div class="tl">
+ <div class="axis"><span></span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+ <div id="rows"></div>
+</div>
+<script>
+const R=[['BSc, Computer Engineering','ITS',2016,2020.6,'m'],['BRILiaN Scholarship','BRI',2019,2021.4,'m'],['IT management trainee','BRILiaN Future Leader, 1st of 27',2021,2021.9,''],['Data Scientist','BRI',2021.9,2024,''],['AI Engineer','BRI',2024,2026.95,'o now'],['MSc Computer Science (AI)','Universitas Indonesia',2025.6,2026.95,'m'],['Short course and exchange','Universiti Malaya',2026.55,2026.7,'m']];
+const E=document.getElementById('rows');R.forEach(([n,s,a,b,c])=>{const L=(a-2016)/11*100,W=(b-a)/11*100;E.insertAdjacentHTML('beforeend','<div class="r"><div class="n">'+n+'<small>'+s+'</small></div><div class="track"><div class="b '+c+'" style="left:'+L+'%;width:'+Math.max(W,1.2)+'%"></div></div><span></span></div>')})
+</script>
+</div></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css"><script>if(location.search.includes("dark"))document.documentElement.classList.add("dark")</script></head><body><div id="plate">
+<div class="head"><div><div class="lbl a">How it works · 5</div><h2>How a router decides when the expensive search is worth it</h2></div><div class="d">Course paper, Universitas Indonesia</div></div>
+<div class="flow">
+ <div class="step"><div class="box"><div class="lbl"><span class="num">1</span>Cheap search, always</div><div id="sc" class="col" style="margin-top:10px;gap:4px"></div><p class="d" style="margin-top:8px">Vector search runs for every question: <b>~0.09 s</b>.</p></div></div>
+ <div class="join"><svg width="22" height="14" viewBox="0 0 22 14"><path class="draw" pathLength="1" d="M1 7h16" stroke="currentColor" stroke-width="2.2" style="animation-delay:inherit"/><path d="M13 1.5l7 5.5-7 5.5" fill="currentColor"/></svg></div>
+ <div class="step"><div class="box accent"><div class="lbl a"><span class="num">2</span>The gate</div><p class="t" style="margin-top:10px;font-size:15px">Do the scores look confident?</p><p class="d" style="margin-top:6px">One number (how the top scores spread out) and one threshold. No trained model.</p></div></div>
+ <div class="join"><svg width="22" height="14" viewBox="0 0 22 14"><path class="draw" pathLength="1" d="M1 7h16" stroke="currentColor" stroke-width="2.2" style="animation-delay:inherit"/><path d="M13 1.5l7 5.5-7 5.5" fill="currentColor"/></svg></div>
+ <div class="step"><div class="col" style="gap:8px;flex:1"><div class="box" style="flex:1"><div class="lbl" style="color:var(--good)">Looks confident</div><p class="d" style="margin-top:6px">Serve the cheap ranking.</p></div><div class="box orange" style="flex:1"><div class="lbl o">Looks unsure</div><p class="d" style="margin-top:6px">Also run graph search + reranker: <b>~1.7 s</b>.</p></div></div></div>
+</div>
+<div class="box" style="margin-top:12px">
+ <div class="lbl">Run on every one of 1,000 questions, the expensive search…</div>
+ <div style="display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:10px;font-size:12px;font-weight:700;color:#fff">
+  <div style="width:41.1%;background:var(--accent);display:grid;place-items:center">helped 41%</div>
+  <div style="width:38.2%;background:var(--line);color:var(--text);display:grid;place-items:center">changed nothing 38%</div>
+  <div style="width:20.7%;background:var(--orange);display:grid;place-items:center">hurt 21%</div>
+ </div>
+</div>
+<div class="tie"><b>Result:</b> the one-threshold gate matched a trained router. Calling the expensive search only when the scores looked unsure skipped about a quarter of the expensive calls, ran about 1.3× faster, and still ranked better than calling it every time (nDCG@10 0.6357 vs 0.6294).</div>
+<script>const S=[.92,.61,.58,.55,.52];const E=document.getElementById('sc');S.forEach((v,i)=>E.insertAdjacentHTML('beforeend','<div class="bar'+(i?' m':'')+'" style="width:'+v*100+'%;height:8px"></div>'))</script>
+</div></body></html>
