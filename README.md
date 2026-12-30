@@ -82,4 +82,4 @@ I also teach and speak: regular in-house AI training at BRI, the FTEIC ITS Compa
 **Building blocks:** Python, SQL, PyTorch, sentence-transformers, GLiNER, Ollama, vLLM, PostgreSQL with pgvector  
 **Running it:** MLOps, Kubernetes and microservices, data engineering
 
-<sub>Want to collaborate on research, need AI training for your team, or want to talk about a pilot? Email [rusydialaffan@gmail.com](mailto:rusydialaffan@gmail.com). The explainer images are drawn by [scripts in this repo](./scripts) and animate once when the page loads. The writing list refreshes daily from my website's feed.</sub>
+<sub>Want to collaborate on research, need AI training for your team, or want to talk about a pilot? Email [rusydialaffan@gmail.com](mailto:rusydialaffan@gmail.com). The explainer images are drawn by [scripts in this repo](./scripts) and loop through their steps every few seconds. The writing list refreshes daily from my website's feed.</sub>

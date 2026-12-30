@@ -47,7 +47,7 @@
 .r:nth-child(1){animation-delay:.2s}.r:nth-child(2){animation-delay:.35s}.r:nth-child(3){animation-delay:.5s}.r:nth-child(4){animation-delay:.65s}.r:nth-child(5){animation-delay:.8s}.r:nth-child(6){animation-delay:.95s}.r:nth-child(7){animation-delay:1.1s}
 .r .b{transform-origin:left;animation:grow 1s cubic-bezier(.16,1,.3,1) both;animation-delay:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><div xmlns="http://www.w3.org/1999/xhtml" id="plate">
+@keyframes l0{0%,0.00%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}5.83%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}@keyframes l1{0%,1.25%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}7.08%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}@keyframes l2{0%,2.92%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}8.75%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}@keyframes l3{0%,5.83%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}11.67%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}@keyframes l4{0%,7.50%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}13.33%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}@keyframes l5{0%,9.17%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}15.00%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}@keyframes l6{0%,10.83%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.16,1,.3,1)}16.67%,90%{opacity:1;transform:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(10px)}}</style><div xmlns="http://www.w3.org/1999/xhtml" id="plate">
 <style>
 #plate{position:relative;overflow:hidden;padding:40px 36px 32px;background:radial-gradient(420px 260px at 85% 10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(300px 200px at 0% 0%,color-mix(in srgb,var(--orange) 10%,transparent),transparent 70%),var(--bg)}
 #plate::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--accent) 22%,transparent) 1px,transparent 0) 0 0/24px 24px;mask-image:linear-gradient(to bottom,#000,transparent 80%);pointer-events:none}
@@ -58,16 +58,17 @@ h1{font-size:40px;letter-spacing:-.035em;line-height:1.05;margin-top:10px}
 .stats div{border-top:2px solid var(--accent);padding-top:10px}
 .stats b{display:block;font-size:26px;letter-spacing:-.03em}
 .stats span{font-size:12.5px;color:var(--muted)}
+.lbl,h1,.hl,.stats div{animation:rise .7s cubic-bezier(.16,1,.3,1) both}h1{animation-delay:.15s}.hl{animation-delay:.35s}.stats div:nth-child(1){animation-delay:.7s}.stats div:nth-child(2){animation-delay:.9s}.stats div:nth-child(3){animation-delay:1.1s}.stats div:nth-child(4){animation-delay:1.3s}
 </style>
 <div style="position:relative">
-<div class="lbl a">AI Engineer · Bank Rakyat Indonesia · MSc student, Universitas Indonesia</div>
-<h1>Muhammad Rusydi Al Affan</h1>
-<p class="hl">I bring AI from research into products <em>people use.</em></p>
+<div class="lbl a" style="animation: 12s linear 0s infinite normal none running l0;">AI Engineer · Bank Rakyat Indonesia · MSc student, Universitas Indonesia</div>
+<h1 style="animation: 12s linear 0s infinite normal none running l1;">Muhammad Rusydi Al Affan</h1>
+<p class="hl" style="animation: 12s linear 0s infinite normal none running l2;">I bring AI from research into products <em>people use.</em></p>
 <div class="stats">
- <div><b>90,000+</b><span>employees using AI I worked on</span></div>
- <div><b>2</b><span>IEEE conference papers</span></div>
- <div><b>3</b><span>hackathon and innovation awards</span></div>
- <div><b>~1,100</b><span>students at one ITS career talk</span></div>
+ <div style="animation: 12s linear 0s infinite normal none running l3;"><b>90,000+</b><span>employees using AI I worked on</span></div>
+ <div style="animation: 12s linear 0s infinite normal none running l4;"><b>2</b><span>IEEE conference papers</span></div>
+ <div style="animation: 12s linear 0s infinite normal none running l5;"><b>3</b><span>hackathon and innovation awards</span></div>
+ <div style="animation: 12s linear 0s infinite normal none running l6;"><b>~1,100</b><span>students at one ITS career talk</span></div>
 </div>
 </div>
 </div></div></foreignObject></svg>
